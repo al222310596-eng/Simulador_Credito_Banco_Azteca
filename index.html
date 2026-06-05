@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulador Crédito Banco Azteca</title>
+<title>Simulador Banco Azteca</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -13,41 +13,51 @@
 <div class="container">
 
     <div class="encabezado">
-        <img src="logo.jpg" alt="Banco Azteca">
+        <img src="logo.jpg">
         <h1>Simulador de Crédito Personal</h1>
+        <p class="sub">Cotización informativa</p>
     </div>
 
     <div class="formulario">
 
-        <label>Nombre del Cliente</label>
-        <input type="text" id="cliente">
+        <div class="campo">
+            <label>Cliente</label>
+            <input type="text" id="cliente">
+        </div>
 
-        <label>Monto Solicitado ($)</label>
-        <input type="number" id="monto" value="150000">
+        <div class="campo">
+            <label>Monto solicitado</label>
+            <input type="number" id="monto">
+        </div>
 
-        <label>Comisión por Apertura (%)</label>
-        <input type="number" id="comision" value="2">
+        <div class="campo">
+            <label>Comisión (%)</label>
+            <input type="number" id="comision">
+        </div>
 
-        <label>Plazo del Crédito</label>
-        <select id="plazo">
-            <option value="12">12 meses</option>
-            <option value="24">24 meses</option>
-            <option value="36">36 meses</option>
-            <option value="48">48 meses</option>
-        </select>
+        <div class="campo">
+            <label>Plazo</label>
+            <select id="plazo">
+                <option value="12">12 meses</option>
+                <option value="24">24 meses</option>
+                <option value="36">36 meses</option>
+                <option value="48">48 meses</option>
+            </select>
+        </div>
 
-        <label>Tasa de Interés Anual (%)</label>
-        <input type="number" id="tasa" value="34">
+        <div class="campo">
+            <label>Tasa anual (%)</label>
+            <input type="number" id="tasa">
+        </div>
 
     </div>
 
     <button id="btn-calcular">
-        Generar Cotización
+        Generar cotización
     </button>
 
 </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>

@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cotización Crédito</title>
+<title>Cotización Crédito Banco Azteca</title>
+
 <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -12,8 +13,9 @@
 
 <div class="container">
 
+    
     <div class="encabezado">
-        <img src="logo.jpg">
+        <img src="logo.jpg" alt="Banco Azteca">
         <h1>Tabla de Cotización</h1>
     </div>
 
@@ -27,7 +29,7 @@
                 <th>Capital</th>
                 <th>Interés</th>
                 <th>IVA</th>
-                <th>Total</th>
+                <th>Total Pago</th>
                 <th>Saldo Final</th>
             </tr>
         </thead>
@@ -35,70 +37,17 @@
         <tbody id="tabla"></tbody>
     </table>
 
-    <button onclick="window.print()">Imprimir</button>
-    <button onclick="volver()">Volver</button>
+    <button onclick="window.print()">
+        Imprimir Cotización
+    </button>
+
+    <button onclick="window.location.href='index.html'">
+        Volver
+    </button>
 
 </div>
 
-<script>
-const datos = JSON.parse(localStorage.getItem("credito_azteca"));
-
-const IVA = 0.16;
-
-const monto = parseFloat(datos.monto);
-const comision = monto * (parseFloat(datos.comision)/100);
-const ivaComision = comision * IVA;
-
-const total = monto + comision + ivaComision;
-
-const plazo = parseInt(datos.plazo);
-const tasa = (parseFloat(datos.tasa)/100)/12;
-
-const capital = total / plazo;
-
-let saldo = total;
-let tbody = document.getElementById("tabla");
-
-let totalPagado = 0;
-
-for(let i=1; i<=plazo; i++){
-
-    let interes = saldo * tasa;
-    let iva = interes * IVA;
-    let pago = capital + interes + iva;
-    let saldoFinal = saldo - capital;
-
-    totalPagado += pago;
-
-    tbody.innerHTML += `
-    <tr>
-        <td>${i}</td>
-        <td>$${saldo.toFixed(2)}</td>
-        <td>$${capital.toFixed(2)}</td>
-        <td>$${interes.toFixed(2)}</td>
-        <td>$${iva.toFixed(2)}</td>
-        <td>$${pago.toFixed(2)}</td>
-        <td>$${saldoFinal.toFixed(2)}</td>
-    </tr>
-    `;
-
-    saldo = saldoFinal;
-}
-
-document.getElementById("resumen").innerHTML = `
-<h2>Resumen del Crédito</h2>
-<p><b>Cliente:</b> ${datos.cliente}</p>
-<p><b>Monto:</b> $${monto.toFixed(2)}</p>
-<p><b>Comisión:</b> $${comision.toFixed(2)}</p>
-<p><b>IVA Comisión:</b> $${ivaComision.toFixed(2)}</p>
-<p><b>Total a financiar:</b> $${total.toFixed(2)}</p>
-<p><b>Total pagado:</b> $${totalPagado.toFixed(2)}</p>
-`;
-
-function volver(){
-    window.location.href = "index.html";
-}
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>

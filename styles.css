@@ -1,16 +1,16 @@
 body{
     font-family:Segoe UI;
-    background:#f4f6f9;
+    background:linear-gradient(135deg,#f4f6f9,#e9f1f7);
     padding:30px;
 }
 
 .container{
-    max-width:1200px;
+    max-width:1100px;
     margin:auto;
     background:white;
     padding:30px;
-    border-radius:12px;
-    box-shadow:0 0 15px rgba(0,0,0,.1);
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 .encabezado{
@@ -18,11 +18,17 @@ body{
 }
 
 .encabezado img{
-    width:220px;
+    width:180px;
 }
 
 h1{
-    color:#006633;
+    color:#0a6b3c;
+    margin:5px;
+}
+
+.sub{
+    color:#666;
+    font-size:14px;
 }
 
 .formulario{
@@ -32,63 +38,54 @@ h1{
     margin-top:20px;
 }
 
+.campo{
+    display:flex;
+    flex-direction:column;
+}
+
 input,select{
     padding:10px;
     border:1px solid #ccc;
-    border-radius:6px;
+    border-radius:8px;
 }
 
 button{
     margin-top:20px;
     padding:12px;
-    background:#006633;
+    width:100%;
+    background:#0a6b3c;
     color:white;
     border:none;
-    border-radius:6px;
+    border-radius:8px;
     cursor:pointer;
+    font-weight:bold;
 }
 
 button:hover{
-    background:#008844;
+    background:#0f8a4d;
 }
 
-/* Resumen */
-#resumen{
-    margin-top:20px;
-    padding:20px;
-    background:#eef7ef;
-    border-radius:10px;
-}
-
-/* Tabla */
 table{
     width:100%;
-    margin-top:25px;
+    margin-top:20px;
     border-collapse:collapse;
 }
 
 th{
-    background:#006633;
+    background:#0a6b3c;
     color:white;
+    padding:10px;
 }
 
-th,td{
+td{
     border:1px solid #ddd;
-    padding:8px;
     text-align:center;
+    padding:8px;
 }
 
-/* impresión */
-@media print{
-    button{
-        display:none;
-    }
-
-    body{
-        background:white;
-    }
-
-    .container{
-        box-shadow:none;
-    }
+#resumen{
+    margin-top:20px;
+    padding:15px;
+    background:#eef7f0;
+    border-radius:10px;
 }
